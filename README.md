@@ -27,8 +27,6 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
  ![img](img/001.png)
 
  ![img](img/004.png)
-
- ![img](img/033.png)
  
  ![img](img/002.png)
 
