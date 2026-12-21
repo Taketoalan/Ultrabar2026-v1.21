@@ -62,6 +62,8 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
 
   * Doble clic sobre el visualizador o `F11` para alternar pantalla completa.
  
+## Visualizaciones
+ 
 ![img](img/011.png)
 ![img](img/012.png)
 ![img](img/013.png)
