@@ -40,7 +40,11 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
  
  ![img](img/002.png)
 
+## Karaoke Pantalla Completa Tema Claro
+
  ![img](img/007.png)
+
+## Karaoke Pantalla Completa Tema Oscuro
 
  ![img](img/008.png)
 
