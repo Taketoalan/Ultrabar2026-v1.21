@@ -47,7 +47,30 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
   * Espectro AIMP, Onda / Osciloscopio, Winamp Classic LED, Audacious Scope, GOM Player Ring, MilkDrop Warp, Sonique Starfield, CoR's Spec'n'Hopp 1.1, AIMP Ambience, Rabbit Hole, Plenoptic, Infinite Rabbit Hole, Alchemy, Greenshift, Mandelbrot Inference, Space Core Tunnel, Torus Space, Matrix Audio, Noiz2sa, PARSEC47, rRootage, Gunroar, Titanion y Torus Ultra.
 
   * Doble clic sobre el visualizador o `F11` para alternar pantalla completa.
-
+ 
+![img](img/011.png)
+![img](img/012.png)
+![img](img/013.png)
+![img](img/014.png)
+![img](img/015.png)
+![img](img/016.png)
+![img](img/017.png)
+![img](img/018.png)
+![img](img/019.png)
+![img](img/020.png)
+![img](img/021.png)
+![img](img/022.png)
+![img](img/023.png)
+![img](img/024.png)
+![img](img/025.png)
+![img](img/026.png)
+![img](img/027.png)
+![img](img/028.png)
+![img](img/029.png)
+![img](img/030.png)
+![img](img/031.png)
+![img](img/032.png)
+![img](img/033.png)
 * **Minireproductor y temas**:
 
   * Al minimizar la ventana principal se abre un minireproductor flotante con barra de progreso y controles de reproducción.
