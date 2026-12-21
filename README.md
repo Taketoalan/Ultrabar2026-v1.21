@@ -30,6 +30,10 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
 
  ![img](img/002.png)
 
+ ![img](img/007.png)
+
+ ![img](img/008.png)
+
 * **Carátulas y letras Karaoke**:
 
   * Extracción de carátulas desde metadatos embebidos, carpeta local (`cover.jpg`, `folder.jpg`, etc.) o descarga automática desde la API de iTunes con caché local.
