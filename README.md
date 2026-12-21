@@ -28,6 +28,8 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
 
  ![img](img/004.png)
 
+ ![img](img/033.png)
+ 
  ![img](img/002.png)
 
  ![img](img/007.png)
@@ -70,7 +72,7 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
 ![img](img/030.png)
 ![img](img/031.png)
 ![img](img/032.png)
-![img](img/033.png)
+
 * **Minireproductor y temas**:
 
   * Al minimizar la ventana principal se abre un minireproductor flotante con barra de progreso y controles de reproducción.
