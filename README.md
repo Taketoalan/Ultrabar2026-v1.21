@@ -23,6 +23,8 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
   * Control de preamplificación (**Preamp** de `-20 dB` a `+20 dB`).
 
   * Filtros opcionales: Balance estéreo (`audiopanorama`), Compresor dinámico (`audiodynamic`) y Tono/Pitch (`pitch` de SoundTouch).
+ 
+ ![img](img/001.png)
 
 * **Carátulas y letras Karaoke**:
 
