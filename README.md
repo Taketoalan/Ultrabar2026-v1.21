@@ -27,6 +27,8 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
   * Filtros opcionales: Balance estéreo (`audiopanorama`), Compresor dinámico (`audiodynamic`) y Tono/Pitch (`pitch` de SoundTouch).
 
 ![img](img/006.png)
+
+## Ventana Principal
  
  ![img](img/001.png)
 
