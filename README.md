@@ -93,6 +93,12 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
   * Al minimizar la ventana principal se abre un minireproductor flotante con barra de progreso y controles de reproducción.
 
   * Alternancia entre tema **claro** y **oscuro**.
+ 
+## Mini Reproductor Tema Claro
+![img](img/ultra_claro.png)
+
+## Mini Reproductor Tema Oscuro
+![img](img/ultra_oscuro.png)
 
 ## Dependencias en Linux
 
