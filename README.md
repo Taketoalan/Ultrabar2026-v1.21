@@ -20,9 +20,13 @@ Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreame
 
   * Ecualizador ISO de 10 bandas estilo VLC (`60 Hz` a `16 kHz`) con preajustes integrados (`Flat`, `Classical`, `Club`, `Dance`, `Full Bass`, `Rock`, `Techno`, etc.).
 
+ ![img](img/005.png)
+
   * Control de preamplificación (**Preamp** de `-20 dB` a `+20 dB`).
 
   * Filtros opcionales: Balance estéreo (`audiopanorama`), Compresor dinámico (`audiodynamic`) y Tono/Pitch (`pitch` de SoundTouch).
+
+![img](img/006.png)
  
  ![img](img/001.png)
 
