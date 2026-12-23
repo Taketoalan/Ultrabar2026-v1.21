@@ -115,7 +115,8 @@ sudo apt install build-essential pkg-config \
     gstreamer1.0-plugins-bad \
     gstreamer1.0-plugins-ugly \
     gstreamer1.0-libav
-
+    libcurl4-openssl-dev
+    python3-mutagen
 ```
 
 *(Los plugins `good` y `bad` habilitan el ecualizador de 10 bandas, `audiopanorama`, `audiodynamic` y el filtro `pitch`.)*
