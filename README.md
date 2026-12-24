@@ -1,6 +1,6 @@
 # Ultrabar2026
 
-[img](\ultrabar2026.png)
+[img](ultrabar2026.png)
 
 Reproductor de audio de escritorio para Linux, escrito en **C** con **GTK3**, **GStreamer** y **libcurl**. Incluye listas de reproducción por pestañas, ecualizador y efectos DSP, editor de metadatos, carátulas y letras online, karaoke sincronizado y **39 visualizaciones reactivas al audio**.
 
