@@ -1,190 +1,214 @@
 # Ultrabar2026
 
-![icono](/img/ultrabar2026-a.png)
+Reproductor de audio de escritorio para Linux, escrito en **C** con **GTK3**, **GStreamer** y **libcurl**. Incluye listas de reproducción por pestañas, ecualizador y efectos DSP, editor de metadatos, carátulas y letras online, karaoke sincronizado y **39 visualizaciones reactivas al audio**.
 
-Reproductor de audio para Linux desarrollado en **C** con **GTK+ 3**, **GStreamer**, **Cairo** y **libcurl**. Combina una interfaz con menú estilo Geany, pestañas de listas de reproducción editables, ecualizador de 10 bandas con efectos de audio, letras sincronizadas en modo karaoke (pantalla completa) y 24 modos de visualización reactivos al audio.
+**Versión:** v1.24
 
-## Características principales
+---
 
-* **Listas de reproducción en pestañas**:
+## Índice
 
-  * Múltiples pestañas editables (doble clic para renombrar, botón `×` para cerrar).
+1. [Características](#características)
+2. [Dependencias e instalación](#dependencias-e-instalación)
+3. [Compilación y ejecución](#compilación-y-ejecución)
+4. [Archivo de configuración](#archivo-de-configuración)
+5. [Atajos de teclado](#atajos-de-teclado)
+6. [Menús](#menús)
+7. [Visualizaciones](#visualizaciones)
+8. [Controles del área de visualización](#controles-del-área-de-visualización)
+9. [Estructura del proyecto](#estructura-del-proyecto)
+10. [Créditos](#créditos)
+11. [Licencia](#licencia)
 
-  * Importación recursiva de múltiples carpetas de audio (`.mp3`, `.flac`, `.ogg`, `.opus`, `.wav`, `.m4a`, `.aac`, `.wma`).
+---
 
-  * Soporte para abrir y guardar listas en formato `.m3u` y `.m3u8`.
+## Características
 
-  * Resaltado visual de la pista activa.
+- **Reproducción** mediante GStreamer (`playbin`): reproducir/pausar, anterior, siguiente, detener, volumen y barra de progreso interactiva.
+- **Listas por pestañas**: abrir archivos y carpetas, crear/renombrar/eliminar pestañas, importar y guardar listas `.m3u`, buscar, ordenar A→Z / Z→A y vaciar la lista.
+- **Ecualizador de 10 bandas** (60 Hz – 16 kHz) con preamp y preajustes.
+- **Efectos DSP**: balance estéreo / espacializador, tono (*pitch*, 0.5x–2.0x) y compresor dinámico (umbral, relación, ataque y liberación).
+- **Editor de metadatos (*Propiedades*)**: modifica título, artista, álbum, género, año/fecha, número de pista y comentario usando `mutagen`.
+- **Carátulas online** vía iTunes Search API, con caché local.
+- **Letras y karaoke sincronizado** vía LRCLIB, con editor de letras y pantalla completa.
+- **Mini reproductor** al minimizar la ventana principal.
+- **Temas claro y oscuro** con CSS.
+- **39 visualizaciones** dibujadas en Cairo y sincronizadas con el audio.
 
-* **Motor de audio y efectos (GStreamer)**:
+---
 
-  * Ecualizador ISO de 10 bandas estilo VLC (`60 Hz` a `16 kHz`) con preajustes integrados (`Flat`, `Classical`, `Club`, `Dance`, `Full Bass`, `Rock`, `Techno`, etc.).
+## Dependencias e instalación
 
- ![img](img/005.png)
+| Paquete | Función |
+| --- | --- |
+| `gcc`, `make`, `pkg-config` | Compilación |
+| `gtk+-3.0` | Interfaz gráfica y Cairo |
+| `gstreamer-1.0`, `gstreamer-pbutils-1.0` | Reproducción y DSP (`equalizer`, `audioconvert`, `audiodynamic`, `soundtouch`) |
+| `libcurl` | Descargas HTTP de carátulas y letras |
+| `python3` + `mutagen` | Lectura y escritura de metadatos (*Propiedades*) |
 
-  * Control de preamplificación (**Preamp** de `-20 dB` a `+20 dB`).
+En Debian / Ubuntu:
 
-  * Filtros opcionales: Balance estéreo (`audiopanorama`), Compresor dinámico (`audiodynamic`) y Tono/Pitch (`pitch` de SoundTouch).
-
-![img](img/006.png)
-
-## Ventana Principal Tema Claro
- 
- ![img](img/001.png)
-
-## Ventana Principal Tema Oscuro
-
- ![img](img/004.png)
-
-## Karaoke
- 
- ![img](img/002.png)
-
-## Karaoke Pantalla Completa Tema Claro
-
- ![img](img/007.png)
-
-## Karaoke Pantalla Completa Tema Oscuro
-
- ![img](img/008.png)
-
-* **Carátulas y letras Karaoke**:
-
-  * Extracción de carátulas desde metadatos embebidos, carpeta local (`cover.jpg`, `folder.jpg`, etc.) o descarga automática desde la API de iTunes con caché local.
-
-  * Carga de letras locales (`.lrc` / `.txt`) y búsqueda automática en línea vía **LRCLIB**.
-
-  * Modo **Karaoke** sincronizado con marcas de tiempo LRC, modo editor para guardar cambios y pantalla completa (`F12`).
-
-* **24 Modos de visualización (Cairo)**:
-
-  * Espectro AIMP, Onda / Osciloscopio, Winamp Classic LED, Audacious Scope, GOM Player Ring, MilkDrop Warp, Sonique Starfield, CoR's Spec'n'Hopp 1.1, AIMP Ambience, Rabbit Hole, Plenoptic, Infinite Rabbit Hole, Alchemy, Greenshift, Mandelbrot Inference, Space Core Tunnel, Torus Space, Matrix Audio, Noiz2sa, PARSEC47, rRootage, Gunroar, Titanion y Torus Ultra.
-
-  * Doble clic sobre el visualizador o `F11` para alternar pantalla completa.
- 
-## Visualizaciones
- 
-![img](img/011.png)
-![img](img/012.png)
-![img](img/013.png)
-![img](img/014.png)
-![img](img/015.png)
-![img](img/016.png)
-![img](img/017.png)
-![img](img/018.png)
-![img](img/019.png)
-![img](img/020.png)
-![img](img/021.png)
-![img](img/022.png)
-![img](img/023.png)
-![img](img/024.png)
-![img](img/025.png)
-![img](img/026.png)
-![img](img/027.png)
-![img](img/028.png)
-![img](img/029.png)
-![img](img/030.png)
-![img](img/031.png)
-![img](img/032.png)
-![img](img/009.png)
-
-* **Minireproductor y temas**:
-
-  * Al minimizar la ventana principal se abre un minireproductor flotante con barra de progreso y controles de reproducción.
-
-  * Alternancia entre tema **claro** y **oscuro**.
- 
-## Mini Reproductor Tema Claro
-![img](img/ultra_claro.png)
-
-## Mini Reproductor Tema Oscuro
-![img](img/ultra_oscuro.png)
-
-## Dependencias en Linux
-
-En sistemas basados en Debian / Ubuntu:
-
-```
-sudo apt update
-sudo apt install build-essential pkg-config \
-    libgtk-3-dev \
-    libgstreamer1.0-dev \
-    libgstreamer-plugins-base1.0-dev \
-    libcurl4-openssl-dev \
-    gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad \
-    gstreamer1.0-plugins-ugly \
-    gstreamer1.0-libav
-    libcurl4-openssl-dev
-    python3-mutagen
+```bash
+sudo apt install build-essential pkg-config libgtk-3-dev \
+    libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+    libgstreamer-plugins-good1.0-dev libgstreamer-plugins-bad1.0-dev \
+    gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly \
+    libcurl4-openssl-dev python3-mutagen
 ```
 
-*(Los plugins `good` y `bad` habilitan el ecualizador de 10 bandas, `audiopanorama`, `audiodynamic` y el filtro `pitch`.)*
+---
 
-## Compilación
+## Compilación y ejecución
 
-```
-gcc ultrabar2026-v8.c -o ultrabar2026 \
-    $(pkg-config --cflags --libs gtk+-3.0 gstreamer-1.0 gstreamer-pbutils-1.0 libcurl) \
-    -lm
-
-```
-
-## Icono de la aplicación (`ultrabar2026.png`)
-
-La aplicación busca `ultrabar2026.png` automáticamente para mostrarlo en el diálogo **Acerca de**, la barra de título y el selector de ventanas (`Alt+Tab`). El orden de búsqueda es:
-
-1. Misma carpeta que el ejecutable (`./ultrabar2026.png`).
-
-2. `./icons/ultrabar2026.png`
-
-3. `/usr/share/pixmaps/ultrabar2026.png`
-
-4. `/usr/share/icons/hicolor/256x256/apps/ultrabar2026.png`
-
-5. `/usr/share/icons/hicolor/128x128/apps/ultrabar2026.png`
-
-6. `/usr/share/icons/hicolor/256x256/apps/ultrabar2026.png`
-
-### Integración con el menú y el escritorio (`.desktop`)
-
-Para que el sistema muestre el icono en el lanzador y en el menú de aplicaciones, crea el archivo `~/.local/share/applications/ultrabar2026.desktop`:
-
-```
-[Desktop Entry]
-Name=Ultrabar2026
-Comment=Reproductor de audio y visualizador
-Exec=/ruta/completa/a/ultrabar2026
-Icon=/ruta/completa/a/ultrabar2026.png
-Terminal=false
-Type=Application
-Categories=AudioVideo;Audio;Player;
-StartupWMClass=ultrabar2026
-
+```bash
+cd /home/alan/ubar
+make -j4
+./ultrabar2026
 ```
 
-Y actualiza la base de datos de accesos directos:
+Comandos auxiliares:
 
+```bash
+make           # compilar
+make clean     # eliminar objetos y ejecutable
+./cleanmake.sh # limpiar y recompilar
+./fixtime.sh   # actualizar marcas de tiempo de los archivos
 ```
-chmod +x ~/.local/share/applications/ultrabar2026.desktop
-update-desktop-database ~/.local/share/applications/
 
-```
+---
+
+## Archivo de configuración
+
+`ultrabar2026.ini` (junto al ejecutable) guarda la configuración del programa y se actualiza **automáticamente** en cuanto cambias una opción y al salir. Al iniciar, el programa lee ese archivo y restaura los valores.
+
+| Sección | Ajustes conservados |
+| --- | --- |
+| `[General]` | Tema claro/oscuro y volumen |
+| `[Window]` | Tamaño y estado maximizado, posición del panel divisorio y pestaña lateral activa |
+| `[Audio]` | Ecualizador habilitado, balance/espacializador, *pitch*, compresor y sus parámetros |
+| `[Equalizer]` | Preamp y las 10 bandas (`band_0` … `band_9`) |
+| `[Visualization]` | Modo activo y modo/preset/paleta/resolución de Goom Ultra, Infinity, Space X, Oscilloscope, Ambience X y MilkDrop |
+| `[Playlists]` | Nombres de las pestañas de listas y pestaña activa |
+
+Puedes editarlo a mano (se conservan los comentarios); los valores ausentes o fuera de rango toman el predeterminado. El contenido de las listas de reproducción se guarda por separado en `.m3u` desde **Listas → Guardar lista**.
+
+---
 
 ## Atajos de teclado
 
-| Atajo | Acción | 
-| ----- | ----- | 
-| `Ctrl + O` | Abrir archivos de audio | 
-| `Ctrl + S` | Guardar lista de reproducción (`.m3u`) | 
-| `Ctrl + Q` | Salir de la aplicación | 
-| `F11` | Visualización en pantalla completa | 
-| `F12` | Karaoke en pantalla completa | 
-| `Esc` | Salir de pantalla completa (Visualizador / Karaoke) | 
+| Atajo | Acción |
+| --- | --- |
+| `Ctrl + O` | Abrir archivos |
+| `Ctrl + S` | Guardar lista (`.m3u`) |
+| `Ctrl + F` | Buscar canción |
+| `Ctrl + Q` | Salir |
+| `F11` | Visualización en pantalla completa |
+| `F12` | Karaoke en pantalla completa |
 
-## Autoría y contacto
+---
 
-Desarrollado por **Alan Rodriguez** (`taketoalan@gmail.com`) @Gemini Ai.
+## Menús
+
+| Menú | Opciones |
+| --- | --- |
+| **Archivo** | Abrir archivos..., Añadir carpetas..., Salir |
+| **Listas** | Nueva pestaña, Renombrar pestaña actual, Abrir/Guardar lista (`.m3u`), Buscar canción, Ordenar A→Z / Z→A, Borrar lista, Eliminar pestaña |
+| **Reproducción** | Anterior, Play/Pause, Siguiente, Stop, **Ecualizador y efectos...**, **Propiedades** |
+| **Ver** | Cambiar tema Claro / Oscuro, Visualización pantalla completa, Karaoke pantalla completa |
+| **Ayuda** | Acerca de... |
+
+---
+
+## Visualizaciones
+
+Se seleccionan en el selector de la pestaña **Visualizaciones**, en el mismo orden que el enum `VIS_MODE_*` de `app.h`:
+
+| # | Nombre | Descripción |
+| --- | --- | --- |
+| 0 | AIMP Spectrum | Espectro de barras estilo AIMP |
+| 1 | Wave / Oscilloscope | Onda clásica |
+| 2 | Winamp Classic LED | Barras LED estilo Winamp |
+| 3 | Audacious Scope | Osciloscopio de Audacious |
+| 4 | GOM Player Ring | Anillo radial estilo GOM |
+| 5 | MilkDrop Warp | Efecto warp clásico de MilkDrop |
+| 6 | Sonique Starfield | Campo de estrellas de Sonique |
+| 7 | CoR's Spec'n'Hopp 1.1 | Espectro saltarín |
+| 8 | AIMP Ambience | Ambience de AIMP |
+| 9 | Rabbit Hole | Túnel en espiral |
+| 10 | Plenoptic | Campo plenóptico |
+| 11 | Infinite Rabbit Hole | Túnel infinito |
+| 12 | Alchemy | Átomos, órbitas y líneas giratorias |
+| 13 | Greenshift | Matriz verde |
+| 14 | Mandelbrot Inference | Fractal de Mandelbrot animado |
+| 15 | Space Core Tunnel | Túnel espacial |
+| 16 | Torus Space | Toro en 3D |
+| 17 | Matrix Audio | Lluvia de caracteres estilo Matrix |
+| 18 | Noiz2sa | Partículas y geometría |
+| 19 | PARSEC47 | Disparos y explosiones |
+| 20 | rRootage | Ondas y bloques |
+| 21 | Gunroar | Combate y explosiones |
+| 22 | Titanion | Osciladores y patrones |
+| 23 | Torus Ultra | Toro mejorado |
+| 24 | Particles | Partículas con estelas y giro reactivo |
+| 25 | Chemistry | Átomos, enlaces, orbitales y burbujas |
+| 26 | Goom Ultra | Tentáculos, fuegos artificiales, ondas estéreo, destellos, fractales y lluvia de líneas (9 modos) |
+| 27 | Infinity | Feedback real con 5 estilos de onda y 6 paletas |
+| 28 | Space X | 10 presets espaciales estilo Winamp/JetAudio |
+| 29 | Xoo | Humo/fuego con feedback estilo Sonique |
+| 30 | Oscilloscope | CRT verde de doble canal con persistencia de fósforo (3 modos) |
+| 31 | Nebula | Osciloscopio volador + fuegos artificiales tipo estrella |
+| 32 | Ambience X | Campos RGB con feedback estilo WMP Ambience (11 presets / 4 resoluciones) |
+| 33 | Punkie | Ondas dentadas neón (magenta/cian/amarillo) con chispas y estrellas punk |
+| 34 | Miffo | Vórtice espacial antihorario con núcleo blanco de 5 aristas y círculos brillantes |
+| 35 | Osciloscopio difuminado | Línea de osciloscopio con glow que se desplaza y cambia de color |
+| 36 | Back DJ | Loop VJ estilo DJ: mandala/diamante central, haces de luz y anillos |
+| 37 | Tunnel Neon | Túnel neón en perspectiva (rombos/anillos violeta-magenta) |
+| 38 | MilkDrop | Motor estilo MilkDrop/projectM: feedback warp (`fDecay`, `zoom`, `rot`, `warp`), shader por píxel, ondas aditivas, detección de pulso y 6 presets |
+
+---
+
+## Controles del área de visualización
+
+| Visualización | Clic izquierdo | Clic central | Rueda |
+| --- | --- | --- | --- |
+| **Goom Ultra** | Siguiente modo (9): `Normal`, `Wave`, `Crystal Ball`, `Amulette`, `Water`, `Hypercos 1`, `Hypercos 2`, `Y-Only`, `Speedway` | — | — |
+| **Infinity** | Siguiente estilo (5): `Feedback Echo`, `Waveform Ribbon`, `Infinite Tunnel`, `Mirror Waves`, `Spiral Feedback` | Siguiente paleta (6): `Neon Green`, `Aurora`, `Inferno`, `Ice Blue`, `Magenta`, `Spectrum` | — |
+| **Space X** | Siguiente preset (10): `Deep Starfield`, `Warp Speed`, `Ringed Planet`, `Nebula Clouds`, `Meteor Shower`, `Orbital Rings`, `Galaxy Spiral`, `Space Tunnel`, `Binary Stars`, `Asteroid Belt` | — | Preset aleatorio |
+| **Oscilloscope** | Siguiente modo (3): `Dual Channel`, `Lissajous XY`, `Single Sweep` | — | — |
+| **Ambience X** | Siguiente preset (11): `Swirl`, `Warp`, `Anon`, `Falloff`, `Bubble`, `Windmill`, `Blender`, `Down the Drain`, `Vortex`, `Ripple`, `Drift` | Siguiente resolución (4): `Low (64x48)`, `Medium (96x72)`, `High (128x96)`, `Ultra (160x120)` | — |
+| **MilkDrop** | Siguiente preset (6): `Geiss - Feedback Warp`, `Plasma Bloom`, `Hyperspace`, `Beat Detector`, `Tentacle Dream`, `Rainbow Spiral` | — | — |
+
+El modo, estilo, preset o resolución activo se muestra en la **barra de estado**. En cualquier visualización, **doble clic izquierdo o `F11`** alterna la pantalla completa.
+
+---
+
+## Estructura del proyecto
+
+| Archivo | Contenido |
+| --- | --- |
+| `main.c` | Punto de entrada, menús, barra superior y construcción de la interfaz |
+| `app.h` | Constantes, enum `VIS_MODE_*` y estructura `AppData` |
+| `visualizer.c` / `visualizer.h` | Despacho de dibujo, estados de visualización y eventos de ratón |
+| `milkdrop.c` / `milkdrop.h` | Motor visual estilo MilkDrop/projectM (feedback warp, presets y ondas) |
+| `audio_eq.c` / `audio_eq.h` | Reproducción, progreso, ecualizador y efectos DSP |
+| `idtag.c` / `idtag.h` | Editor de metadatos (*Propiedades*) |
+| `playlist.c` / `playlist.h` | Pestañas, listas `.m3u`, búsqueda y ordenamiento |
+| `lyrics_karaoke.c` / `lyrics_karaoke.h` | Letras, karaoke sincronizado y carátulas |
+| `mini_player.c` / `mini_player.h` | Mini reproductor y minimizado |
+| `network.c` / `network.h` | Descargas HTTP con libcurl y caché |
+| `ui_helpers.c` / `ui_helpers.h` | Estilos CSS, iconos y diálogo *Acerca de* |
+| `config.c` / `config.h` | Carga y guardado automático de `ultrabar2026.ini` |
+| `ultrabar2026.ini` | Configuración persistente del programa |
+| `Makefile` | Reglas de compilación de `ultrabar2026` |
+
+---
+
+## Créditos
+
+Desarrollado por **Alan Rodriguez** (`taketoalan@gmail.com`) con `@Gemini Ai`.
+
+Las visualizaciones están inspiradas en plugins clásicos de **AIMP**, **Winamp**, **Sonique**, **MilkDrop** y **Windows Media Player** (Goom, Alchemy, Infinite, Space, Xoo, Oscillograph, Nebula, Ambience, projectM), con implementación propia en Cairo sobre el motor de este proyecto.
 
 ## Licencia
 
