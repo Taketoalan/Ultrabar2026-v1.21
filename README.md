@@ -236,6 +236,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ```
 ## Imagenes
 ![img](img/001.png)
+![img](img/002.png)
+![img](img/003.png)
+![img](img/004.png)
+![img](img/005.png)
+![img](img/006.png)
+![img](img/007.png)
+![img](img/008.png)
+![img](img/009.png)
+![img](img/010.png)
+![img](img/011.png)
 
 
 
