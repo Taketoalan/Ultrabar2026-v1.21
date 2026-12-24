@@ -21,6 +21,7 @@ Reproductor de audio de escritorio para Linux, escrito en **C** con **GTK3**, **
 9. [Estructura del proyecto](#estructura-del-proyecto)
 10. [Créditos](#créditos)
 11. [Licencia](#licencia)
+12. [Imagenes](#imagenes)
 
 ---
 
@@ -231,4 +232,7 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 ```
+## Imagenes
+
