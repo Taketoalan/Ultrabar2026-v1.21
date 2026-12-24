@@ -1,4 +1,4 @@
-# Ultrabar2026 (v1.21)
+# Ultrabar2026
 
 ![icono](/img/ultrabar2026-a.png)
 
